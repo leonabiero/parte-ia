@@ -1,0 +1,20 @@
+# Secrets and local Cloudflare files — never commit these
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler/
+wrangler.toml.local
+*.pem
+*.key
+
+# Tools
+node_modules/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

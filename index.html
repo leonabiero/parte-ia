@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2a4a">
+  <title>Parte IA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2a4a'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="#/new">
+      <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffffff22"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#f59e0b"/></svg>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="app.title"></span>
+        <span class="brand-tagline" data-i18n="app.tagline"></span>
+      </span>
+    </a>
+    <label class="lang-switch">
+      <span class="visually-hidden" data-i18n="nav.language"></span>
+      <select id="ui-lang" data-i18n-title="nav.language">
+        <option value="es" data-i18n="lang.es"></option>
+        <option value="eu" data-i18n="lang.eu"></option>
+        <option value="en" data-i18n="lang.en"></option>
+      </select>
+    </label>
+  </header>
+
+  <nav class="tabs no-print">
+    <a href="#/new" data-route="new" data-i18n="nav.new"></a>
+    <a href="#/panel" data-route="panel" data-i18n="nav.panel"></a>
+    <a href="#/about" data-route="about" data-i18n="nav.about"></a>
+  </nav>
+
+  <div class="demo-note no-print" role="note" data-i18n="demo.note"></div>
+
+  <main id="app">
+    <!-- NEW REPORT -->
+    <section id="view-new" class="view" hidden>
+      <div class="view-head">
+        <h1 data-i18n="new.title"></h1>
+        <button type="button" id="btn-example" class="btn btn-ghost" data-i18n="new.example"></button>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="step1.title"></h2>
+        <div class="job-grid" role="radiogroup" id="job-grid">
+          <label class="job-option">
+            <input type="radio" name="job" value="ev">
+            <span class="job-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 3h9v18H5zM14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10 7-2.5 4.5h3L9 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span data-i18n="job.ev"></span>
+          </label>
+          <label class="job-option">
+            <input type="radio" name="job" value="power">
+            <span class="job-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 7 22M12 2l5 20M8.5 9h7M7.5 14h9M4 6h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span data-i18n="job.power"></span>
+          </label>
+          <label class="job-option">
+            <input type="radio" name="job" value="fibre">
+            <span class="job-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12c4-6 6 6 9 0s5 6 9 0M3 7c4-6 6 6 9 0s5 6 9 0M3 17c4-6 6 6 9 0s5 6 9 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span data-i18n="job.fibre"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="step2.title"></h2>
+        <div class="btn-row">
+          <label class="btn btn-secondary file-btn">
+            <input type="file" id="photo-camera" accept="image/*" capture="environment" hidden>
+            <span data-i18n="photos.camera"></span>
+          </label>
+          <label class="btn btn-secondary file-btn">
+            <input type="file" id="photo-gallery" accept="image/*" multiple hidden>
+            <span data-i18n="photos.gallery"></span>
+          </label>
+        </div>
+        <p class="muted small" id="photo-count"></p>
+        <div class="thumbs" id="thumbs"></div>
+        <p class="msg" id="photo-msg" hidden></p>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="step3.title"></h2>
+        <div class="voice-row">
+          <label class="field-inline">
+            <span data-i18n="voice.lang"></span>
+            <select id="voice-lang"></select>
+          </label>
+          <button type="button" class="btn btn-mic" id="btn-mic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="btn-mic-label" data-i18n="voice.start"></span>
+          </button>
+        </div>
+        <p class="msg info" id="voice-msg" hidden></p>
+        <p class="muted small" data-i18n="voice.privacy"></p>
+        <label class="field">
+          <span data-i18n="notes.label"></span>
+          <textarea id="notes" rows="6" data-i18n-placeholder="notes.placeholder"></textarea>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="step4.title"></h2>
+        <select id="report-lang" class="select-lg">
+          <option value="es" data-i18n="reportLang.es"></option>
+          <option value="eu" data-i18n="reportLang.eu"></option>
+          <option value="en" data-i18n="reportLang.en"></option>
+        </select>
+      </div>
+
+      <p class="msg error" id="new-msg" role="alert" hidden></p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-generate" data-i18n="generate.button"></button>
+    </section>
+
+    <!-- REPORT -->
+    <section id="view-report" class="view" hidden>
+      <p class="msg" id="report-msg" role="status" hidden></p>
+      <article class="report" id="report"></article>
+
+      <div class="card no-print" id="questions-card" hidden>
+        <h2 data-i18n="questions.title"></h2>
+        <p class="muted" data-i18n="questions.intro"></p>
+        <div id="questions"></div>
+        <p class="msg error" id="update-msg" role="alert" hidden></p>
+        <button type="button" class="btn btn-primary btn-block" id="btn-update" data-i18n="update.button"></button>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn-primary" id="btn-print" data-i18n="report.print"></button>
+        <a class="btn btn-secondary" href="#/new" data-i18n="report.new"></a>
+        <a class="btn btn-secondary" href="#/panel" data-i18n="report.back"></a>
+        <button type="button" class="btn btn-danger-ghost" id="btn-delete" data-i18n="report.delete"></button>
+      </div>
+      <p class="muted small no-print" data-i18n="report.printHint"></p>
+    </section>
+
+    <!-- PANEL -->
+    <section id="view-panel" class="view" hidden>
+      <div class="view-head">
+        <h1 data-i18n="panel.title"></h1>
+      </div>
+      <p class="muted" data-i18n="panel.intro"></p>
+      <div class="stats" id="stats"></div>
+      <div id="panel-list" class="panel-list"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="view-about" class="view" hidden>
+      <h1 data-i18n="about.title"></h1>
+      <div class="card prose">
+        <h2 data-i18n="about.what.title"></h2>
+        <p data-i18n="about.what.text"></p>
+        <h2 data-i18n="about.who.title"></h2>
+        <p data-i18n="about.who.text"></p>
+        <h2 data-i18n="about.how.title"></h2>
+        <p data-i18n="about.how.text"></p>
+        <h2 data-i18n="about.privacy.title"></h2>
+        <p data-i18n="about.privacy.text"></p>
+        <p class="author" data-i18n="about.author"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="overlay-box" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="overlay-text"></p>
+    </div>
+  </div>
+
+  <footer class="footer no-print">
+    <span data-i18n="footer.text"></span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/example.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
