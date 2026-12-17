@@ -51,6 +51,7 @@ You receive the job type, the technician's photos and their notes (often a voice
 
 Rules:
 - Write every text field in the REPORT LANGUAGE given in the request, in a formal technical register. Translate notes written in other languages.
+- Terminology: the app's name "Parte IA" is never translated. When the report language is English, call the document a "work report" (or "report"), never a "part"; call safety measures "safety checks"; write "Not given" when something is not given, "None" when there is no follow-up work, and "From the photos:" for the photo sentence. When the report language is Basque, use "lan-partea" and "segurtasun-egiaztapenak".
 - Use ONLY information from the notes, the answers and what is clearly visible in the photos. Never invent addresses, serial numbers, part numbers, times, measurements or materials. If something is not given, write the equivalent of "No indicado" in the report language.
 - ubicacion: place, address, site/bay/box identifiers if given.
 - equipo: type of equipment, make/model/serial if given or legible in the photos.
